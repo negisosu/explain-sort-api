@@ -9,7 +9,6 @@ bubbleRouter = APIRouter(
 
 @bubbleRouter.post("", response_model=NormalSortOutput)
 async def bubble_sort(data: NormalSortInput):
-    print(data)
     list=data.initialArray.copy()
     steps=[]
     for i in range(len(list)):

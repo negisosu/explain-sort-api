@@ -24,6 +24,7 @@ app.include_router(bubbleRouter)
 @app.get("/hello")
 async def hello():
     return { "message": "hello world!" }
+
 class Default(WorkerEntrypoint):
     async def fetch(self, request):
         import asgi
