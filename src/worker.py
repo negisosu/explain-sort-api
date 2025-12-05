@@ -1,32 +1,29 @@
-import jinja2
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from workers import WorkerEntrypoint
 
-environment = jinja2.Environment()
-template = environment.from_string("Hello, {{ name }}!")
+from services.bubble import bubbleRouter
 
 app = FastAPI()
 
+cors_origins = [
+    "http://localhost:5173",
+    "https://explain-sort.cloudflare-first.workers.dev"
+]
 
-@app.get("/")
-async def root():
-    message = "This is an example of FastAPI with Jinja2 - go to /hi/<name> to see a template rendered"
-    return {"message": message}
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["*"],
+)
 
+app.include_router(bubbleRouter)
 
-@app.get("/hi/{name}")
-async def say_hi(name: str):
-    message = template.render(name=name)
-    return {"message": message}
-
-
-@app.get("/env")
-async def env(req: Request):
-    env = req.scope["env"]
-    message = f"Here is an example of getting an environment variable: {env.MESSAGE}"
-    return {"message": message}
-
-
+@app.get("/hello")
+async def hello():
+    return { "message": "hello world!" }
 class Default(WorkerEntrypoint):
     async def fetch(self, request):
         import asgi
