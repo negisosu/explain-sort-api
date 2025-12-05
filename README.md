@@ -1,11 +1,25 @@
-# FastAPI + Jinja2 Example
+# 産技博覧会　ソートアルゴリズム紹介　API
 
-## How to Run
+## 事前にインストールしてほしいもの
 
-First ensure that `uv` is installed:
-https://docs.astral.sh/uv/getting-started/installation/#standalone-installer
+[uv](https://docs.astral.sh/uv/)
 
-Now, if you run `uv run pywrangler dev` within this directory, it should use the config
-in `wrangler.jsonc` to run the example.
+### インストールコマンド
 
-You can also run `uv run pywrangler deploy` to deploy the example.
+方法1：curl
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+方法2：homebrew
+
+```bash
+brew install uv
+```
+
+## 開発サーバーの建て方
+
+```bash
+make up
+```
