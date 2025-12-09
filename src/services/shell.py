@@ -6,7 +6,7 @@ shellRouter = APIRouter(
     tags=["Shell"],
 )
 
-@shellRouter.post("", response_model=NormalSortOutput)
+@shellRouter.post("/", response_model=NormalSortOutput)
 async def shell_sort(data: NormalSortInput):
     arr = data.initialArray.copy()
     steps = []
@@ -19,13 +19,15 @@ async def shell_sort(data: NormalSortInput):
         for i in range(gap, n):
             temp = arr[i]
             j = i
+
+            # gap ごとの挿入ソート
             while j >= gap and arr[j - gap] > temp:
                 arr[j] = arr[j - gap]
                 j -= gap
-                steps.append(arr.copy())
 
             arr[j] = temp
-            steps.append(arr.copy())
+            steps.append(arr.copy())  # ← temp 配置後だけ記録！
+
         gap //= 2
 
     return NormalSortOutput(
