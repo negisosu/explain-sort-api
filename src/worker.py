@@ -4,6 +4,7 @@ from workers import WorkerEntrypoint
 
 from services.bubble import bubbleRouter
 from services.selection import selectionRouter
+from services.insertion import insertionRouter
 
 app = FastAPI()
 
@@ -22,6 +23,7 @@ app.add_middleware(
 
 app.include_router(bubbleRouter)
 app.include_router(selectionRouter)
+app.include_router(insertionRouter)
 
 @app.get("/hello")
 async def hello():
