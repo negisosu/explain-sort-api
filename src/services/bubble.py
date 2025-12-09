@@ -1,14 +1,7 @@
 from fastapi import APIRouter
 from schema import NormalSortInput, NormalSortOutput
 
-bubbleRouter = APIRouter(
-    prefix="/bubble",
-    tags=["Bubble"],
-)
-
-
-@bubbleRouter.post("", response_model=NormalSortOutput)
-async def bubble_sort(data: NormalSortInput):
+def bubble_sort(data: NormalSortInput):
     list=data.initialArray.copy()
     steps=[]
     for i in range(len(list)):
