@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from workers import WorkerEntrypoint
 
 from services.bubble import bubbleRouter
+from services.merge import mergeRouter
 
 app = FastAPI()
 
@@ -20,6 +21,7 @@ app.add_middleware(
 )
 
 app.include_router(bubbleRouter)
+app.include_router(mergeRouter)
 
 @app.get("/hello")
 async def hello():
