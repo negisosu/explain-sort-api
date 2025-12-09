@@ -4,6 +4,7 @@ from schema import NormalSortInput, NormalSortOutput
 def bubble_sort(data: NormalSortInput):
     list=data.initialArray.copy()
     steps=[]
+    steps.append(list.copy())
     for i in range(len(list)):
         for j in range(0, len(list)-i-1):
             if list[j] > list[j+1]:
