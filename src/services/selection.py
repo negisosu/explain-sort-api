@@ -10,6 +10,7 @@ selectionRouter = APIRouter(
 async def selection_sort(data: NormalSortInput):
     list=data.initialArray.copy()
     steps=[]
+    steps.append(list.copy())
     n = len(list)
     for i in range(0, n):
         min = i
