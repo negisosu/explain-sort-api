@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+
 from schema import NormalSortInput, NormalSortOutput
 import random
 
