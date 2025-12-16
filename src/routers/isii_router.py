@@ -2,6 +2,7 @@ from fastapi import APIRouter
 from services.selection import selection_sort
 from services.insertion import insertion_sort
 from services.bogo import bogo_sort
+from services.thanos import thanos_sort
 from schema import NormalSortInput, NormalSortOutput
 
 isiiRouter = APIRouter(
@@ -20,3 +21,7 @@ async def insertion_sort_endpoint(data: NormalSortInput):
 @isiiRouter.post("/bogo", response_model=NormalSortOutput)
 async def bogo_sort_endpoint(data: NormalSortInput):
     return bogo_sort(data)
+
+@isiiRouter.post("/thanos", response_model=NormalSortOutput)
+async def thanos_sort_endpoint(data: NormalSortInput):
+    return thanos_sort(data)
