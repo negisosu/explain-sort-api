@@ -1,37 +1,32 @@
 from fastapi import APIRouter
 from schema import NormalSortInput, NormalSortOutput
 
-shellRouter = APIRouter(
-    prefix="/shell",
-    tags=["Shell"],
-)
-
-@shellRouter.post("/", response_model=NormalSortOutput)
-async def shell_sort(data: NormalSortInput):
-    arr = data.initialArray.copy()
+def shell_sort(data: NormalSortInput):
+    list = data.initialArray.copy()
     steps = []
-    steps.append(arr.copy())
 
-    n = len(arr)
+    steps.append(list.copy())
+
+    n = len(list)
     gap = n // 2
 
     while gap > 0:
         for i in range(gap, n):
-            temp = arr[i]
+            temp = list[i]
             j = i
 
-            # gap ごとの挿入ソート
-            while j >= gap and arr[j - gap] > temp:
-                arr[j] = arr[j - gap]
+            while j >= gap and list[j - gap] > temp:
+                list[j] = list[j - gap]
                 j -= gap
 
-            arr[j] = temp
-            steps.append(arr.copy())  # ← temp 配置後だけ記録！
+            if j != i:
+                list[j] = temp
+                steps.append(list.copy())
 
         gap //= 2
 
     return NormalSortOutput(
         initialArray=data.initialArray,
-        sortedArray=arr,
+        sortedArray=list,
         steps=steps
     )

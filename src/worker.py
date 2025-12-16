@@ -2,7 +2,11 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from workers import WorkerEntrypoint
 
-from services.bubble import bubbleRouter
+from routers.iwazaki_router import iwazakiRouter
+from routers.nakamura_router import nakamuraRouter
+from routers.isii_router import isiiRouter
+from routers.kaneko_router import kanekoRouter
+from routers.soga_router import sogaRouter
 
 app = FastAPI()
 
