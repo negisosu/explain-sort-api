@@ -1,4 +1,3 @@
-from fastapi import APIRouter
 from schema import NormalSortInput, NormalSortOutput
 
 def partition(list, low, high, steps):

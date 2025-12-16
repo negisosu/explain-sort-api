@@ -1,4 +1,3 @@
-from fastapi import APIRouter
 from schema import NormalSortInput, NormalSortOutput
 
 def merge_sort(data: NormalSortInput):
