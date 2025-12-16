@@ -1,6 +1,5 @@
 from schema import NormalSortInput, NormalSortOutput
 
-
 def insertion_sort(data: NormalSortInput):
     list=data.initialArray.copy()
     steps=[]

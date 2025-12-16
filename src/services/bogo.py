@@ -1,7 +1,5 @@
-
 from schema import NormalSortInput, NormalSortOutput
 import random
-
 
 def is_sorted(a):
         for i in range(len(a) - 1):
