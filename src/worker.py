@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from workers import WorkerEntrypoint
 
 from services.bubble import bubbleRouter
-from services.shell import shellRouter
+
 app = FastAPI()
 
 cors_origins = [
@@ -19,8 +19,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(bubbleRouter)
-app.include_router(shellRouter)
+app.include_router(iwazakiRouter)
+app.include_router(isiiRouter)
+app.include_router(nakamuraRouter)
+app.include_router(kanekoRouter)
+app.include_router(sogaRouter)
 
 @app.get("/hello")
 async def hello():
