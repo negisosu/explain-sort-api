@@ -1,13 +1,7 @@
 from fastapi import APIRouter
 from schema import NormalSortInput, NormalSortOutput
 
-mergeRouter = APIRouter(
-    prefix="/merge",
-    tags=["Merge"],
-)
-
-@mergeRouter.post("", response_model=NormalSortOutput)
-async def merge_sort(data: NormalSortInput):
+def merge_sort(data: NormalSortInput):
     list=data.initialArray.copy()
     steps=[]
     steps.append(list.copy())
