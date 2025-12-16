@@ -1,13 +1,7 @@
 from fastapi import APIRouter
 from schema import NormalSortInput, NormalSortOutput
 
-selectionRouter = APIRouter(
-    prefix="/selection",
-    tags=["Selection"],
-)
-
-@selectionRouter.post("", response_model=NormalSortOutput)
-async def selection_sort(data: NormalSortInput):
+def selection_sort(data: NormalSortInput):
     list=data.initialArray.copy()
     steps=[]
     steps.append(list.copy())
