@@ -1,4 +1,3 @@
-
 from schema import NormalSortInput, NormalSortOutput
 
 def bubble_sort(data: NormalSortInput):
