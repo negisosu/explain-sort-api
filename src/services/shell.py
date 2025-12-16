@@ -1,4 +1,3 @@
-from fastapi import APIRouter
 from schema import NormalSortInput, NormalSortOutput
 
 def shell_sort(data: NormalSortInput):
